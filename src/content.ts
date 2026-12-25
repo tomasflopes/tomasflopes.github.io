@@ -22,7 +22,7 @@ export const projects: Project[] = [
     name: "AntiRecurso",
     year: "2023 - 2025",
     text: "Exam prep platform for ISEP students. Multiple-choice quizzes across many subjects, used by more than 1,000 students. I also wrote the Python crawler that collected the 8,000+ questions behind it.",
-    stack: ["TypeScript", "Python", "Docker"],
+    stack: ["React", "Next.js", "PHP", "TypeScript", "Python"],
     story: "antirecurso",
     links: [
       { label: "Live", href: "https://antirecurso.nei-isep.org" },
@@ -256,5 +256,8 @@ export const skills: { group: string; items: string[] }[] = [
     items: ["Cassandra", "PostgreSQL", "MongoDB", "ElasticSearch"],
   },
   { group: "Frontend", items: ["React", "Next.js", "CSS"] },
-  { group: "Tooling", items: ["Docker", "Git", "GitHub Actions", "Bash"] },
+  {
+    group: "Tooling",
+    items: ["Docker", "Git", "GitHub Actions", "JUnit", "Bash"],
+  },
 ];
