@@ -3,12 +3,12 @@
   --paper-2: #f2ebe0;
   --ink: #1c1813;
   --ink-2: #4b453d;
-  --muted: #857d71;
+  --muted: #6d655a;
   --rule: #e6ddcf;
   --accent: #f2600c;
   --accent-ink: #b84704;
   --accent-soft: rgba(242, 96, 12, 0.12);
-  --on-accent: #fffaf4;
+  --on-accent: #1a0d04;
 
   --display: var(--font-display), "Poppins", system-ui, sans-serif;
   --body: var(--font-body), "Roboto", system-ui, -apple-system, sans-serif;
@@ -173,6 +173,19 @@ a:hover .arrow {
   color: var(--accent);
 }
 
+.lede .hl {
+  color: var(--accent-ink);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Scroll progress */
 
 .progress {
@@ -240,6 +253,7 @@ a:hover .arrow {
 
 .theme-toggle {
   display: grid;
+  flex: none;
   place-items: center;
   width: 34px;
   height: 34px;
@@ -557,6 +571,170 @@ a:hover .arrow {
 .hero-track:has(.ht-sign:hover) .ht-train-inner,
 .ht-train:hover .ht-train-inner {
   transform: translateX(8px);
+}
+
+/* Entrance. In CSS, so the hero shows before the JavaScript arrives. */
+
+.enter-fade {
+  animation: enter-fade 0.8s ease 0.05s both;
+}
+
+.enter-word {
+  animation: enter-word 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+h1 > span:nth-child(2) .enter-word {
+  animation-delay: 0.19s;
+}
+
+.enter-up {
+  animation: enter-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+
+.enter-up-late {
+  animation-delay: 0.55s;
+}
+
+.ht-sign {
+  animation: enter-up 0.8s ease 1.8s both;
+}
+
+.hero h1 {
+  animation: title-nudge 0.4s ease-out 1.2s;
+}
+
+.hero .dot {
+  animation: dot-land 1s linear 0.8s both;
+}
+
+.dot-ring {
+  animation: dot-ring 0.6s ease-out 1.2s both;
+}
+
+.portrait {
+  animation: portrait-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+.portrait img {
+  animation: portrait-zoom 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes enter-word {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes title-nudge {
+  33% {
+    transform: translateY(4px);
+  }
+  66% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes dot-land {
+  0% {
+    opacity: 0;
+    transform: scale(9);
+    animation-timing-function: ease-in;
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(2, 0.3);
+    animation-timing-function: ease-out;
+  }
+  74% {
+    transform: translateY(-0.2em) scale(0.88, 1.12);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dot-ring {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  5% {
+    opacity: 0.7;
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(5);
+  }
+}
+
+@keyframes portrait-in {
+  from {
+    clip-path: inset(100% 0% 0% 0% round 14px);
+  }
+  to {
+    clip-path: inset(0% 0% 0% 0% round 14px);
+  }
+}
+
+@keyframes portrait-zoom {
+  from {
+    transform: scale(1.25);
+  }
+}
+
+/* At a glance */
+
+.glance {
+  padding: clamp(32px, 4vw, 48px) 0;
+  border-top: 1px solid var(--rule);
+}
+
+.glance dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 32px;
+}
+
+.glance dt {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.glance dd {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.glance strong {
+  display: block;
+  margin-bottom: 2px;
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 /* The line */
@@ -1023,7 +1201,12 @@ a:hover .arrow {
   perspective: 600px;
 }
 
-.flap > span {
+.flap-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.flap-word > span {
   display: inline-block;
   transform-origin: 50% 60%;
 }
@@ -1182,6 +1365,10 @@ a:hover .arrow {
 
 .line-list-item .board-points {
   color: var(--ink-2);
+}
+
+.line-list-item .board-links a:not(.board-story) {
+  color: var(--ink);
 }
 
 /* Sections */
@@ -1552,7 +1739,7 @@ a:hover .arrow {
   font-size: clamp(28px, 4vw, 40px);
   line-height: 1;
   letter-spacing: -0.04em;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .story-stats span {
@@ -1771,8 +1958,36 @@ a:hover .arrow {
 }
 
 @media (max-width: 720px) {
-  .topbar nav {
+  .mark-last {
     display: none;
+  }
+
+  .topbar-inner {
+    gap: 8px;
+  }
+
+  .topbar nav a {
+    padding: 8px 9px;
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+
+  .glance dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Shrunk to a phone the labels are unreadable, so diagrams scroll sideways. */
+  .fig-scroll {
+    overflow-x: auto;
+    margin-right: calc(clamp(16px, 3vw, 28px) * -1);
+  }
+
+  .fig-scroll svg {
+    width: 640px;
+  }
+
+  .story-figure figcaption::after {
+    content: " Swipe to see it all.";
   }
 
   .hero {
@@ -1856,7 +2071,7 @@ a:hover .arrow {
   }
 
   .board-btn-go {
-    flex: 1;
+    flex: 1 0 auto;
   }
 
   .row {
@@ -1895,5 +2110,11 @@ a:hover .arrow {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .topbar nav a {
+    padding: 8px 6px;
   }
 }

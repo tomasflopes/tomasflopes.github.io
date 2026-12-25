@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { stations } from "../../../content";
-import { getStories, storyHref } from "../../../stories";
+import { getStories } from "../../../stories";
+import { storyHref } from "../../../stories/href";
 import { Arrow, SiteHeader } from "../../header";
 import { ArrivingTrain } from "../../line";
 import { MotionRoot, Reveal, ScrollProgress } from "../../motion";
@@ -21,11 +22,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${story.title} · Tomás Lopes`,
     description: story.dek,
-    openGraph: { title: `${story.title} · Tomás Lopes`, description: story.dek },
+    openGraph: {
+      title: `${story.title} · Tomás Lopes`,
+      description: story.dek,
+      url: storyHref(slug),
+      images: [{ url: `/og/${slug}.png`, width: 1200, height: 630 }],
+      type: "article",
+    },
   };
 }
 
-const kindLabel = { work: "Work", projects: "Project", both: "Work + projects" } as const;
+const kindLabel = {
+  work: "Work",
+  projects: "Project",
+  both: "Work + projects",
+} as const;
 
 export default async function StoryPage({ params }: Props) {
   const { slug } = await params;
@@ -36,7 +47,7 @@ export default async function StoryPage({ params }: Props) {
 
   const stationIndex = stations.findIndex((s) => s.id === story.stationId);
   const station = stations[stationIndex];
-  const nextStory = stories[index + 1];
+  const nextStory = stories[(index + 1) % stories.length];
 
   return (
     <MotionRoot>
@@ -44,7 +55,10 @@ export default async function StoryPage({ params }: Props) {
       <SiteHeader />
 
       <main className="wrap story">
-        <ArrivingTrain name={station?.name ?? story.title} kind={station?.line ?? "projects"} />
+        <ArrivingTrain
+          name={station?.name ?? story.title}
+          kind={station?.line ?? "projects"}
+        />
 
         <header className="story-head">
           <Reveal>
@@ -97,19 +111,15 @@ export default async function StoryPage({ params }: Props) {
           </Reveal>
         )}
 
-        <article className="prose">
-          {story.content}
-        </article>
+        <article className="prose">{story.content}</article>
 
         <nav className="story-nav" aria-label="Story navigation">
           <a href="/#line" className="story-back">
             ← Back to the line
           </a>
-          {nextStory && (
-            <a href={storyHref(nextStory.slug)} className="story-next">
-              Next story: {nextStory.title} →
-            </a>
-          )}
+          <a href={storyHref(nextStory.slug)} className="story-next">
+            Next story: {nextStory.title} →
+          </a>
         </nav>
       </main>
 

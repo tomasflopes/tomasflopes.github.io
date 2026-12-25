@@ -24,6 +24,11 @@ async function load(): Promise<Story[]> {
         components,
         options: { parseFrontmatter: true },
       });
+      if (!stations.some((s) => s.id === frontmatter.stationId)) {
+        throw new Error(
+          `${file}: stationId "${frontmatter.stationId}" is not a station in src/content.ts`,
+        );
+      }
       return {
         ...frontmatter,
         slug: file.replace(/\.mdx$/, ""),
@@ -35,5 +40,3 @@ async function load(): Promise<Story[]> {
     stations.findIndex((st) => st.id === s.stationId);
   return stories.sort((a, b) => position(a) - position(b));
 }
-
-export const storyHref = (slug: string) => `/projects/${slug}/`;

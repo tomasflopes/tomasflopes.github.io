@@ -87,14 +87,7 @@ export function HeroTrack() {
         </div>
       </motion.div>
 
-      <motion.a
-        href="#line"
-        className="ht-sign"
-        onClick={ride}
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 2.2 }}
-      >
+      <a href="#line" className="ht-sign" onClick={ride}>
         <span className="ht-sign-board">
           Ride the line
           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
@@ -110,7 +103,7 @@ export function HeroTrack() {
         </span>
         <span className="ht-post ht-post-l" />
         <span className="ht-post ht-post-r" />
-      </motion.a>
+      </a>
     </div>
   );
 }

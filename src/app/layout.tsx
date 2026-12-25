@@ -25,13 +25,13 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://tomasflopes.github.io"),
-  title: "Tomás Lopes",
+  title: "Tomás Lopes · Software Engineer",
   description,
   openGraph: {
-    title: "Tomás Lopes",
+    title: "Tomás Lopes · Software Engineer",
     description,
     url: "/",
-    images: ["/tomas.jpg"],
+    images: [{ url: "/og/home.png", width: 1200, height: 630 }],
     type: "profile",
   },
   icons: { icon: "/icon.svg" },
@@ -46,6 +46,9 @@ export const viewport: Viewport = {
 
 const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
+/** Sections fade in with JavaScript. Without it, show them straight away. */
+const noScriptStyle = `[style*="opacity:0"]{opacity:1!important;transform:none!important}`;
+
 export default function RootLayout({
   children,
 }: {
@@ -59,6 +62,9 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <noscript>
+          <style dangerouslySetInnerHTML={{ __html: noScriptStyle }} />
+        </noscript>
       </head>
       <body>{children}</body>
     </html>

@@ -11,9 +11,9 @@ import {
   type AnimationPlaybackControls,
   type MotionValue,
 } from "motion/react";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { stations } from "../content";
-const storyHref = (slug: string) => `/projects/${slug}/`;
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
+import { stations, type Station } from "../content";
+import { storyHref } from "../stories/href";
 
 const STEP = 175;
 const PAD_X = 170;
@@ -141,6 +141,8 @@ export function TheLine({ stories }: { stories: Record<string, string> }) {
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA") return;
+      // Alt or Cmd with an arrow is the browser's own back and forward.
+      if (e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return;
       if (e.key === "ArrowRight") {
         e.preventDefault();
         go(target + 1);
@@ -216,6 +218,7 @@ export function TheLine({ stories }: { stories: Record<string, string> }) {
                     ))}
                   </ul>
                 )}
+                <StationLinks station={s} story={stories[s.id]} />
               </div>
             </li>
           ))}
@@ -229,7 +232,7 @@ export function TheLine({ stories }: { stories: Record<string, string> }) {
               viewBox={`0 ${VIEW_Y} ${W} ${H - VIEW_Y}`}
               style={{ aspectRatio: `${W} / ${H - VIEW_Y}` }}
               role="group"
-              aria-label="A railway line through my career and projects. Use the stations or the arrow keys to travel."
+              aria-label="A railway line through my career and projects, from today back to 2017. Use the stations or the arrow keys to travel."
             >
               <motion.path className="hills" d={hills} style={{ x: hillsX }} />
 
@@ -329,7 +332,11 @@ export function TheLine({ stories }: { stories: Record<string, string> }) {
                       .join(" ")}
                     role="button"
                     tabIndex={0}
-                    aria-label={`${s.year}, ${s.title}`}
+                    aria-label={
+                      s.name === s.title
+                        ? `${s.name}, ${s.year}`
+                        : `${s.name}, ${s.title}, ${s.year}`
+                    }
                     aria-current={i === at ? "location" : undefined}
                     onClick={() => go(i)}
                     onKeyDown={(e) => {
@@ -431,7 +438,9 @@ export function TheLine({ stories }: { stories: Record<string, string> }) {
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.2 }}
               >
-                <p className="board-year">{shown.year}</p>
+                <p className="board-year">
+                  {shown.current ? `Since ${shown.year}` : shown.year}
+                </p>
                 <h3 className="board-title">
                   <Flap text={shown.title} />
                 </h3>
@@ -444,23 +453,7 @@ export function TheLine({ stories }: { stories: Record<string, string> }) {
                     ))}
                   </ul>
                 )}
-                {(shown.links || stories[shown.id]) && (
-                  <p className="board-links">
-                    {stories[shown.id] && (
-                      <a
-                        className="board-story"
-                        href={storyHref(stories[shown.id])}
-                      >
-                        Read the story →
-                      </a>
-                    )}
-                    {shown.links?.map((l) => (
-                      <a key={l.href} href={l.href}>
-                        {l.label} ↗
-                      </a>
-                    ))}
-                  </p>
-                )}
+                <StationLinks station={shown} story={stories[shown.id]} />
               </motion.div>
             </AnimatePresence>
 
@@ -484,8 +477,17 @@ export function TheLine({ stories }: { stories: Record<string, string> }) {
                 </button>
               ) : (
                 <a className="board-btn board-btn-go" href="#contact">
-                  End of the line, for now. Say hello →
+                  Where it all started. Say hello →
                 </a>
+              )}
+              {!next && (
+                <button
+                  type="button"
+                  className="board-btn"
+                  onClick={() => go(0)}
+                >
+                  Back to today
+                </button>
               )}
               <span className="board-hint">or use ← → keys</span>
             </div>
@@ -708,23 +710,58 @@ export function ArrivingTrain({
 }
 
 function Flap({ text }: { text: string }) {
+  let index = 0;
   return (
-    <span className="flap" aria-label={text}>
-      {Array.from(text).map((ch, i) => (
-        <motion.span
-          key={`${ch}-${i}`}
-          aria-hidden="true"
-          initial={{ rotateX: -90, opacity: 0 }}
-          animate={{ rotateX: 0, opacity: 1 }}
-          transition={{
-            duration: 0.35,
-            delay: i * 0.018,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-        >
-          {ch === " " ? " " : ch}
-        </motion.span>
+    <>
+      <span className="visually-hidden">{text}</span>
+      <span className="flap" aria-hidden="true">
+        {text.split(" ").map((word, w) => (
+          <Fragment key={`${word}-${w}`}>
+            {w > 0 && " "}
+            {/* Letters flip one by one, but a word never breaks across lines. */}
+            <span className="flap-word">
+              {Array.from(word).map((ch, i) => (
+                <motion.span
+                  key={`${ch}-${i}`}
+                  initial={{ rotateX: -90, opacity: 0 }}
+                  animate={{ rotateX: 0, opacity: 1 }}
+                  transition={{
+                    duration: 0.35,
+                    delay: index++ * 0.018,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  {ch}
+                </motion.span>
+              ))}
+            </span>
+          </Fragment>
+        ))}
+      </span>
+    </>
+  );
+}
+
+function StationLinks({
+  station,
+  story,
+}: {
+  station: Station;
+  story?: string;
+}) {
+  if (!story && !station.links?.length) return null;
+  return (
+    <p className="board-links">
+      {story && (
+        <a className="board-story" href={storyHref(story)}>
+          Read the story →
+        </a>
+      )}
+      {station.links?.map((l) => (
+        <a key={l.href} href={l.href}>
+          {l.label} ↗
+        </a>
       ))}
-    </span>
+    </p>
   );
 }
