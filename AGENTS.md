@@ -23,4 +23,4 @@ Personal site of Tomás Lopes: a landing page plus one page per project story.
 - The page must be readable without JavaScript and with reduced motion. Hero entrances are CSS animations for that reason.
 - The copy is in Tomás's own voice. Fix mistakes, but don't rewrite it or add claims.
 - Before finishing, run `pnpm run typecheck` and `pnpm run build`, and look at the result at phone width too.
-- Pushing to `main` publishes the site: `.github/workflows/deploy.yml` builds it and pushes `out/` to `gh-pages`. Don't push without Tomás's go-ahead.
+- Pushing to `main` publishes the site: `.github/workflows/deploy.yml` builds it and deploys `out/` to GitHub Pages. Don't push without Tomás's go-ahead.
