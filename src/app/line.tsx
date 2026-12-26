@@ -15,7 +15,7 @@ import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { stations, type Station } from "../content";
 import { storyHref } from "../stories/href";
 
-const STEP = 175;
+const STEP = 195;
 const PAD_X = 170;
 const W = PAD_X * 2 + STEP * (stations.length - 1);
 const H = 270;

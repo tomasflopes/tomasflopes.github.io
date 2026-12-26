@@ -15,15 +15,21 @@ export type Project = {
   links: { label: string; href: string }[];
   status?: string;
   story?: string;
+  /** A screenshot in public/projects/, 1280 by 640. */
+  image?: { src: string; alt: string };
 };
 
 export const projects: Project[] = [
   {
     name: "AntiRecurso",
     year: "2023 - 2025",
-    text: "Exam prep platform for ISEP students. Multiple-choice quizzes across many subjects, used by more than 1,000 students. I also wrote the Python crawler that collected the 8,000+ questions behind it.",
+    text: "Exam prep platform for ISEP students. Multiple-choice quizzes across many subjects, used by more than 1,000 students, with over 100,000 exams completed. I also wrote the Python crawler that collected the 8,000+ questions behind it.",
     stack: ["React", "Next.js", "PHP", "TypeScript", "Python"],
     story: "antirecurso",
+    image: {
+      src: "/projects/antirecurso.webp",
+      alt: "The AntiRecurso homepage, with buttons to practice exams and browse study notes.",
+    },
     links: [
       { label: "Live", href: "https://antirecurso.nei-isep.org" },
       {
@@ -48,6 +54,10 @@ export const projects: Project[] = [
     text: "Short programming challenges for students. Inputs are generated per student and answers are checked against reference solvers, so it only ever compares output text and never runs submitted code.",
     stack: ["Next.js", "PostgreSQL", "Docker"],
     story: "looplane",
+    image: {
+      src: "/projects/looplane.webp",
+      alt: "The Looplane themes page, a grid of challenge themes such as AI, Basketball and Biology.",
+    },
     links: [
       { label: "Source", href: "https://github.com/tomasflopes/looplane" },
     ],
@@ -185,6 +195,15 @@ export const stations: Station[] = [
     year: "2023",
     org: "Degree project (LAPR-5), team of five",
   }),
+  {
+    id: "nei-isep",
+    name: "NEI-ISEP",
+    year: "2023",
+    line: "projects",
+    title: "President, NEI-ISEP",
+    org: "Núcleo de Estudantes de Informática do ISEP",
+    text: "Led the computer engineering student association in 2023/24, a team of 60+ members across several departments, and represented it in presentations and workshops.",
+  },
   projectStation("AntiRecurso", {
     id: "antirecurso",
     year: "2023",
@@ -253,7 +272,7 @@ export const skills: { group: string; items: string[] }[] = [
   },
   {
     group: "Data",
-    items: ["Cassandra", "PostgreSQL", "MongoDB", "ElasticSearch"],
+    items: ["Cassandra", "PostgreSQL", "MongoDB", "Elasticsearch"],
   },
   { group: "Frontend", items: ["React", "Next.js", "CSS"] },
   {

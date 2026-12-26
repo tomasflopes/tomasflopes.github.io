@@ -16,6 +16,8 @@ Personal site of Tomás Lopes: a landing page plus one page per project story.
 - `src/content.ts` holds the profile, projects, stops on the line and skills. A project's text and links live only in `projects`; its stop reuses them through `projectStation`.
 - `stations` is ordered newest first, because the line opens on today and rides back in time from left to right. The current job goes first. `glance` is the summary under the hero, so update it too when the job changes.
 - Stories are `content/stories/<slug>.mdx`. `stationId` must match a stop's `id` (the build fails if not), and the project needs `story: "<slug>"`. Diagrams are components in `src/stories/components.tsx`.
+- `src/seo.ts` has the structured data for search engines, built from the profile and skills; its job title and employer need updating by hand when the job changes. The sitemap picks up new stories by itself.
+- Project screenshots are optional: 1280 by 640 in `public/projects/`, set as `image` on the project.
 - Link preview images come from `src/app/og/[file]/route.tsx`, one per story, with no manual step.
 - Styles are plain CSS in `src/app/globals.css`, with colours as variables. Any colour change has to work in both themes and keep normal text at 4.5:1 contrast.
 - The page must be readable without JavaScript and with reduced motion. Hero entrances are CSS animations for that reason.

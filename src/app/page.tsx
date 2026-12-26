@@ -1,10 +1,14 @@
+import type { Metadata } from "next";
 import { glance, profile, projects, skills } from "../content";
 import { getStories } from "../stories";
 import { storyHref } from "../stories/href";
+import { personJsonLd } from "../seo";
 import { CopyEmail } from "./client";
 import { Arrow, SiteHeader } from "./header";
 import { TheLine } from "./line";
 import { Hero, MotionRoot, Reveal, ScrollProgress } from "./motion";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function Home() {
   const storySlugs = Object.fromEntries(
@@ -13,6 +17,10 @@ export default async function Home() {
 
   return (
     <MotionRoot>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: personJsonLd }}
+      />
       <ScrollProgress />
       <SiteHeader />
 
@@ -114,6 +122,16 @@ export default async function Home() {
                     <h3>{project.name}</h3>
                     <p>{project.text}</p>
                     <p className="stack">{project.stack.join(" · ")}</p>
+                    {project.image && (
+                      <img
+                        className="shot"
+                        src={project.image.src}
+                        alt={project.image.alt}
+                        width={1280}
+                        height={640}
+                        loading="lazy"
+                      />
+                    )}
                   </div>
                   <div className="row-links">
                     {project.story && (

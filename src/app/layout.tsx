@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Poppins, Roboto, Roboto_Mono } from "next/font/google";
+import { siteUrl } from "../seo";
 import "./globals.css";
 
 const display = Poppins({
@@ -24,7 +25,7 @@ const description =
   "Tomás Lopes is a software engineer from Portugal: backend at Blip with Java, Scala and Kafka, fullstack on his own projects and a guest assistant professor at ISEP.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://tomasflopes.github.io"),
+  metadataBase: new URL(siteUrl),
   title: "Tomás Lopes · Software Engineer",
   description,
   openGraph: {

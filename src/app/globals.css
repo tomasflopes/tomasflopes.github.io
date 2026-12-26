@@ -1458,6 +1458,16 @@ h1 > span:nth-child(2) .enter-word {
   color: var(--muted);
 }
 
+.shot {
+  display: block;
+  width: 100%;
+  max-width: 38em;
+  height: auto;
+  margin-top: 18px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+
 .row-links {
   display: flex;
   flex-direction: column;
