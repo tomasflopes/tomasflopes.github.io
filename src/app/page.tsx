@@ -10,6 +10,12 @@ import { Hero, MotionRoot, Reveal, ScrollProgress } from "./motion";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
+/** GoatCounter counts clicks on links with these attributes. */
+const countCvDownload = {
+  "data-goatcounter-click": "cv-download",
+  "data-goatcounter-title": "CV download",
+};
+
 export default async function Home() {
   const storySlugs = Object.fromEntries(
     (await getStories()).map((s) => [s.stationId, s.slug]),
@@ -45,7 +51,7 @@ export default async function Home() {
                 <a href={`mailto:${profile.email}`}>Email me</a>
               </li>
               <li>
-                <a href={profile.cv} download>
+                <a href={profile.cv} download {...countCvDownload}>
                   Download CV
                 </a>
               </li>
@@ -208,7 +214,7 @@ export default async function Home() {
           <Reveal delay={0.24}>
             <div className="contact-row">
               <CopyEmail email={profile.email} />
-              <a href={profile.cv} download>
+              <a href={profile.cv} download {...countCvDownload}>
                 Download CV
               </a>
               <a href={profile.github}>

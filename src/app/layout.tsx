@@ -47,6 +47,9 @@ export const viewport: Viewport = {
 
 const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
+/** The "code" in code.goatcounter.com. */
+const goatcounterCode = "tomasflopes";
+
 /** Sections fade in with JavaScript. Without it, show them straight away. */
 const noScriptStyle = `[style*="opacity:0"]{opacity:1!important;transform:none!important}`;
 
@@ -66,6 +69,11 @@ export default function RootLayout({
         <noscript>
           <style dangerouslySetInnerHTML={{ __html: noScriptStyle }} />
         </noscript>
+        <script
+          async
+          src="https://gc.zgo.at/count.js"
+          data-goatcounter={`https://${goatcounterCode}.goatcounter.com/count`}
+        />
       </head>
       <body>{children}</body>
     </html>
