@@ -1,6 +1,6 @@
 export const profile = {
   name: "Tomás Lopes",
-  role: "Software Engineer · Porto",
+  role: "Software Engineer, Porto",
   email: "tomaslopes.dev@gmail.com",
   github: "https://github.com/tomasflopes",
   linkedin: "https://www.linkedin.com/in/tomasflopes/",
@@ -15,7 +15,6 @@ export type Project = {
   links: { label: string; href: string }[];
   status?: string;
   story?: string;
-  /** A screenshot in public/projects/, 1280 by 640. */
   image?: { src: string; alt: string };
 };
 
@@ -100,7 +99,6 @@ export type Station = {
   current?: boolean;
 };
 
-/** A stop for a project: its name, text and links come from `projects`. */
 function projectStation(
   name: string,
   stop: Pick<Station, "id" | "year" | "org">,
@@ -117,7 +115,6 @@ function projectStation(
   };
 }
 
-/** Newest first: the line opens on today and rides back in time. */
 export const stations: Station[] = [
   {
     id: "blip-engineer",
@@ -238,7 +235,7 @@ export const stations: Station[] = [
     year: "2017",
     line: "both",
     title: "IT and Multimedia Technologies",
-    org: "Colégio de Gaia · Double-certification course",
+    org: "Colégio de Gaia, double-certification course",
     text: "High school focused in IT, from 2017 to 2020. Where both lines start.",
   },
 ];

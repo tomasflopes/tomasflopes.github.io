@@ -1659,18 +1659,12 @@ h1 > span:nth-child(2) .enter-word {
 .story-kicker {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 0;
+  gap: 4px 28px;
   font-family: var(--mono);
   font-size: 12.5px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--accent-ink);
-}
-
-.story-kicker > *:not(:last-child)::after {
-  content: "·";
-  margin: 0 10px;
-  color: var(--muted);
 }
 
 .story-head h1 {

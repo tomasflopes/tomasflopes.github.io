@@ -24,11 +24,13 @@ async function load(): Promise<Story[]> {
         components,
         options: { parseFrontmatter: true },
       });
+
       if (!stations.some((s) => s.id === frontmatter.stationId)) {
         throw new Error(
           `${file}: stationId "${frontmatter.stationId}" is not a station in src/content.ts`,
         );
       }
+
       return {
         ...frontmatter,
         slug: file.replace(/\.mdx$/, ""),

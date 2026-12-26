@@ -417,7 +417,7 @@ export function TheLine({ stories }: { stories: Record<string, string> }) {
           <div className="board" aria-live="polite">
             <div className="board-top">
               <span>
-                {moving ? "Arriving" : "Now at"} ·{" "}
+                {moving ? "Arriving at stop" : "Now at stop"}{" "}
                 {String(target + 1).padStart(2, "0")}/
                 {String(stations.length).padStart(2, "0")}
               </span>

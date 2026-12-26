@@ -21,11 +21,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const story = (await getStories()).find((s) => s.slug === slug);
   if (!story) return {};
   return {
-    title: `${story.title} · Tomás Lopes`,
+    title: `${story.title} - Tomás Lopes`,
     description: story.dek,
     alternates: { canonical: storyHref(slug) },
     openGraph: {
-      title: `${story.title} · Tomás Lopes`,
+      title: `${story.title} - Tomás Lopes`,
       description: story.dek,
       url: storyHref(slug),
       images: [{ url: `/og/${slug}.png`, width: 1200, height: 630 }],
@@ -84,7 +84,7 @@ export default async function StoryPage({ params }: Props) {
               </div>
               <div>
                 <dt>Stack</dt>
-                <dd>{story.stack.join(" · ")}</dd>
+                <dd>{story.stack.join(", ")}</dd>
               </div>
               <div>
                 <dt>Links</dt>

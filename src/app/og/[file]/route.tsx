@@ -42,7 +42,7 @@ export async function GET(
     >
       <div style={{ display: "flex", flexDirection: "column", width: 660 }}>
         <div style={{ display: "flex", fontSize: 28, color: "#b84704" }}>
-          {story ? `${profile.name} · Project story` : profile.role}
+          {story ? `${profile.name} - Project story` : profile.role}
         </div>
         <div
           style={{

@@ -5,7 +5,6 @@ import { countClicks } from "../analytics";
 
 const barColor = { light: "#faf6f0", dark: "#131110" } as const;
 
-/** Keep the phone's browser bar on the theme picked with the toggle. */
 function paintBrowserBar() {
   const theme = document.documentElement.dataset.theme;
   if (theme !== "light" && theme !== "dark") return;

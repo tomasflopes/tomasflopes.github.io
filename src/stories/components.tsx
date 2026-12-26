@@ -137,7 +137,7 @@ function ServicesDiagram() {
               Web app
             </text>
             <text x="95" y="140" textAnchor="middle" className="fig-sub">
-              React · Three.js
+              React, Three.js
             </text>
           </g>
           <g className="fig-node">
@@ -146,7 +146,7 @@ function ServicesDiagram() {
               Master data
             </text>
             <text x="365" y="71" textAnchor="middle" className="fig-sub">
-              Node.js · MongoDB
+              Node.js, MongoDB
             </text>
           </g>
           <g className="fig-node">
@@ -164,7 +164,7 @@ function ServicesDiagram() {
               Planner
             </text>
             <text x="620" y="140" textAnchor="middle" className="fig-sub">
-              Prolog · HTTP server
+              Prolog, HTTP server
             </text>
           </g>
 

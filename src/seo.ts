@@ -2,7 +2,6 @@ import { profile, skills } from "./content";
 
 export const siteUrl = "https://tomasflopes.github.io";
 
-/** Tells search engines who this site is about and which profiles go with it. */
 export const personJsonLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Person",

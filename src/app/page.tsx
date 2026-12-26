@@ -124,7 +124,7 @@ export default async function Home() {
                   <div className="row-main">
                     <h3>{project.name}</h3>
                     <p>{project.text}</p>
-                    <p className="stack">{project.stack.join(" · ")}</p>
+                    <p className="stack">{project.stack.join(", ")}</p>
                     {project.image && (
                       <img
                         className="shot"

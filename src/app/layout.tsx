@@ -26,10 +26,10 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Tomás Lopes · Software Engineer",
+  title: "Tomás Lopes - Software Engineer",
   description,
   openGraph: {
-    title: "Tomás Lopes · Software Engineer",
+    title: "Tomás Lopes - Software Engineer",
     description,
     url: "/",
     images: [{ url: "/og/home.png", width: 1200, height: 630 }],
@@ -47,10 +47,8 @@ export const viewport: Viewport = {
 
 const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
-/** The "code" in code.goatcounter.com. */
 const goatcounterCode = "tomasflopes";
 
-/** Sections fade in with JavaScript. Without it, show them straight away. */
 const noScriptStyle = `[style*="opacity:0"]{opacity:1!important;transform:none!important}`;
 
 export default function RootLayout({
