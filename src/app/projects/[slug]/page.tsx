@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { countClicks } from "../../../analytics";
 import { stations } from "../../../content";
 import { getStories } from "../../../stories";
 import { storyHref } from "../../../stories/href";
@@ -89,7 +90,11 @@ export default async function StoryPage({ params }: Props) {
                 <dt>Links</dt>
                 <dd className="story-meta-links">
                   {story.links.map((l) => (
-                    <a key={l.href} href={l.href}>
+                    <a
+                      key={l.href}
+                      href={l.href}
+                      {...countClicks(`${story.title} ${l.label}`)}
+                    >
                       {l.label} <Arrow />
                     </a>
                   ))}

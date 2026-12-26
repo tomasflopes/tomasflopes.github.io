@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { countClicks } from "../analytics";
 import { glance, profile, projects, skills } from "../content";
 import { getStories } from "../stories";
 import { storyHref } from "../stories/href";
@@ -9,12 +10,6 @@ import { TheLine } from "./line";
 import { Hero, MotionRoot, Reveal, ScrollProgress } from "./motion";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
-
-/** GoatCounter counts clicks on links with these attributes. */
-const countCvDownload = {
-  "data-goatcounter-click": "cv-download",
-  "data-goatcounter-title": "CV download",
-};
 
 export default async function Home() {
   const storySlugs = Object.fromEntries(
@@ -48,20 +43,22 @@ export default async function Home() {
           links={
             <ul className="hero-links">
               <li>
-                <a href={`mailto:${profile.email}`}>Email me</a>
+                <a href={`mailto:${profile.email}`} {...countClicks("Email")}>
+                  Email me
+                </a>
               </li>
               <li>
-                <a href={profile.cv} download {...countCvDownload}>
+                <a href={profile.cv} download {...countClicks("CV download")}>
                   Download CV
                 </a>
               </li>
               <li>
-                <a href={profile.github}>
+                <a href={profile.github} {...countClicks("GitHub")}>
                   GitHub <Arrow />
                 </a>
               </li>
               <li>
-                <a href={profile.linkedin}>
+                <a href={profile.linkedin} {...countClicks("LinkedIn")}>
                   LinkedIn <Arrow />
                 </a>
               </li>
@@ -149,7 +146,11 @@ export default async function Home() {
                       <span className="status">{project.status}</span>
                     )}
                     {project.links.map((link) => (
-                      <a key={link.href} href={link.href}>
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        {...countClicks(`${project.name} ${link.label}`)}
+                      >
                         {link.label} <Arrow />
                       </a>
                     ))}
@@ -207,20 +208,24 @@ export default async function Home() {
             <p className="contact-lead">Have something in mind? Say hello.</p>
           </Reveal>
           <Reveal delay={0.16}>
-            <a className="contact-email" href={`mailto:${profile.email}`}>
+            <a
+              className="contact-email"
+              href={`mailto:${profile.email}`}
+              {...countClicks("Email")}
+            >
               {profile.email}
             </a>
           </Reveal>
           <Reveal delay={0.24}>
             <div className="contact-row">
               <CopyEmail email={profile.email} />
-              <a href={profile.cv} download {...countCvDownload}>
+              <a href={profile.cv} download {...countClicks("CV download")}>
                 Download CV
               </a>
-              <a href={profile.github}>
+              <a href={profile.github} {...countClicks("GitHub")}>
                 GitHub <Arrow />
               </a>
-              <a href={profile.linkedin}>
+              <a href={profile.linkedin} {...countClicks("LinkedIn")}>
                 LinkedIn <Arrow />
               </a>
             </div>

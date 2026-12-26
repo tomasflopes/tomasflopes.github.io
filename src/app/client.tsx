@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { countClicks } from "../analytics";
 
 const barColor = { light: "#faf6f0", dark: "#131110" } as const;
 
@@ -65,7 +66,12 @@ export function CopyEmail({ email }: { email: string }) {
   };
 
   return (
-    <button type="button" className="copy" onClick={copy}>
+    <button
+      type="button"
+      className="copy"
+      onClick={copy}
+      {...countClicks("Copy email")}
+    >
       {copied ? "Copied" : "Copy address"}
     </button>
   );

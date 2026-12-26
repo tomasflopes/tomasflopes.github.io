@@ -12,6 +12,7 @@ import {
   type MotionValue,
 } from "motion/react";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
+import { countClicks, countNewLinks } from "../analytics";
 import { stations, type Station } from "../content";
 import { storyHref } from "../stories/href";
 
@@ -749,6 +750,9 @@ function StationLinks({
   station: Station;
   story?: string;
 }) {
+  // Each stop brings its own links, after GoatCounter has looked for them.
+  useEffect(countNewLinks, [station]);
+
   if (!story && !station.links?.length) return null;
   return (
     <p className="board-links">
@@ -758,7 +762,11 @@ function StationLinks({
         </a>
       )}
       {station.links?.map((l) => (
-        <a key={l.href} href={l.href}>
+        <a
+          key={l.href}
+          href={l.href}
+          {...countClicks(`${station.name} ${l.label}`)}
+        >
           {l.label} ↗
         </a>
       ))}
